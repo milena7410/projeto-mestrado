@@ -105,7 +105,7 @@ export const useStore = create<Estado>()(
         const carga = st.live.filter(ATIVOS).length
         const pred = preditorDe(st.seedAgora).prever({ origem: pac.setorAtual, destino: d.destino, prioridade: d.prioridade, recursos: d.recursos, ts: agora, carga })
         const t: Translado = {
-          id: `N${String(st.seq).padStart(4, '0')}`,
+          id: `T${String(Math.max(...seedDe(st.seedAgora).translados.map((x) => parseInt(x.id.slice(1), 10))) + st.seq).padStart(5, '0')}`,
           pacienteId: pac.id,
           origem: pac.setorAtual,
           destino: d.destino,

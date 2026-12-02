@@ -49,7 +49,7 @@ function baixar(nome: string, conteudo: string, tipo: string) {
 
 export function Gestao() {
   const { todos } = useTodosTranslados()
-  const { seedAgora, sus, pacientes } = useStore()
+  const { seedAgora, pacientes } = useStore()
   const [dias, setDias] = useState('30')
   const [prio, setPrio] = useState<'todas' | Prioridade>('todas')
   const [origem, setOrigem] = useState('todos')
@@ -103,7 +103,6 @@ export function Gestao() {
 
   const pred = preditorDe(seedAgora)
   const av = pred.avaliacao.find((a) => a.alvo === alvo)!
-  const susMedia = media(sus.map((s) => s.score))
 
   const exportarCSV = () => {
     const cab = ['id', 'criado_em', 'origem', 'destino', 'prioridade', 'recursos', 'status', 'espera_min', 'transito_min', ...FEATURE_NAMES]
@@ -353,25 +352,6 @@ export function Gestao() {
         </div>
       </Card>
 
-      <Card title="Avaliação de usabilidade — System Usability Scale (SUS)" subtitle="Respostas coletadas na aba SUS deste protótipo">
-        {sus.length === 0 ? (
-          <p className="text-sm text-ink-2">Nenhuma resposta ainda. A meta do projeto é SUS &gt; 75 (Bangor, Kortum e Miller, 2008).</p>
-        ) : (
-          <div className="flex flex-wrap items-center gap-6">
-            <Kpi label="Pontuação SUS média" value={fmtNum(susMedia, 1)} tone={susMedia >= 75 ? 'ok' : 'warn'} hint={`${sus.length} resposta(s) · meta > 75`} />
-            <div className="flex flex-wrap gap-2 text-xs">
-              {(['solicitante', 'maqueiro', 'destino', 'nir', 'gestao'] as const).map((p) => {
-                const xs = sus.filter((s) => s.perfil === p).map((s) => s.score)
-                return xs.length ? (
-                  <span key={p} className="rounded-full bg-black/[0.05] px-2.5 py-1">
-                    {p}: <b className="tabular">{fmtNum(media(xs), 1)}</b> (n={xs.length})
-                  </span>
-                ) : null
-              })}
-            </div>
-          </div>
-        )}
-      </Card>
     </div>
   )
 }

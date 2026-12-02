@@ -4,7 +4,7 @@ import { MAQUEIROS, RECURSOS, andarLabel, prioridadeInfo, setorById } from '../d
 import type { Translado } from '../domain/types'
 import { ehAtivo, useStore } from '../store'
 import { usuarioPorLogin } from '../auth'
-import { Btn, Card, Empty, PacienteNome, PrioBadge, Select, StatusBadge, fmtMin } from '../components/ui'
+import { Btn, Card, Empty, PacienteNome, PrioBadge, Select, StatusBadge, fmtMin, numPedido } from '../components/ui'
 import { Scanner } from '../components/Scanner'
 
 export function useAgora(ms = 15000) {
@@ -108,7 +108,7 @@ export function Maqueiro() {
           onLeitura={(c, via) => {
             const r = scan.etapa === 'inicio' ? iniciar(scan.t.id, c, via) : concluir(scan.t.id, c, maq.nome, via)
             setScan(undefined)
-            setFeedback(r.ok ? { ok: true, txt: scan.etapa === 'inicio' ? `Translado ${scan.t.id} iniciado — evento registrado com data/hora.` : `Chegada registrada em ${setorById[scan.t.destino].nome}. Translado ${scan.t.id} concluído.` } : { ok: false, txt: r.erro })
+            setFeedback(r.ok ? { ok: true, txt: scan.etapa === 'inicio' ? `${numPedido(scan.t.id)} iniciado — evento registrado com data/hora.` : `Chegada registrada em ${setorById[scan.t.destino].nome}. ${numPedido(scan.t.id)} concluído.` } : { ok: false, txt: r.erro })
           }}
         />
       )}

@@ -22,7 +22,16 @@ export function Login() {
         }}
       >
         <div className="mb-2 flex flex-col items-center text-center">
-          <img src={logo} alt="" className="h-12 w-12" />
+          <img
+            src="/logo-hospital.png"
+            alt=""
+            className="h-16 w-auto max-w-[220px] object-contain"
+            onError={(e) => {
+              e.currentTarget.onerror = null
+              e.currentTarget.src = logo
+              e.currentTarget.className = 'h-12 w-12'
+            }}
+          />
           <h1 className="mt-3 text-xl font-semibold">Translado Hospitalar</h1>
         </div>
         <label className="flex flex-col gap-1 text-xs font-medium text-ink-2">

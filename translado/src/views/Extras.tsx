@@ -23,7 +23,7 @@ export function SUS() {
   const [res, setRes] = useState<number>()
   const completo = r.every((x) => x > 0)
   return (
-    <Card title="Questionário System Usability Scale (SUS)" subtitle="Instrumento da Etapa 5 (avaliação). Escala de 1 (discordo totalmente) a 5 (concordo totalmente). Respostas anônimas.">
+    <Card title="Questionário" subtitle="De 1 (discordo totalmente) a 5 (concordo totalmente). Respostas anônimas.">
       <Select label="Perfil do respondente" value={perfil} onChange={setPerfil} options={[{ value: 'solicitante', label: 'Solicitante (médico/enfermeiro)' }, { value: 'maqueiro', label: 'Transportador' }, { value: 'destino', label: 'Setor de destino' }, { value: 'nir', label: 'NIR' }, { value: 'gestao', label: 'Gestão' }]} className="mb-4 max-w-xs" />
       <ol className="flex flex-col gap-3">
         {ITENS.map((txt, i) => (
@@ -55,7 +55,7 @@ export function SUS() {
         </Btn>
         {res !== undefined && (
           <span className="text-sm">
-            Pontuação SUS desta resposta: <b className="tabular">{fmtNum(res, 1)}</b> — {res >= 85 ? 'excelente' : res >= 71 ? 'boa' : res >= 51 ? 'ok/marginal' : 'insatisfatória'} (Bangor et al., 2009)
+            Pontuação desta resposta: <b className="tabular">{fmtNum(res, 1)}</b> — {res >= 85 ? 'excelente' : res >= 71 ? 'boa' : res >= 51 ? 'ok/marginal' : 'insatisfatória'}
           </span>
         )}
       </div>

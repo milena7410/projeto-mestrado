@@ -3,7 +3,7 @@ import { ScanLine, Send, Sparkles } from 'lucide-react'
 import { MOTIVOS, PRIORIDADES, RECURSOS, SETORES, nomeSetor } from '../domain/hospital'
 import type { Prioridade, Recurso } from '../domain/types'
 import { ehAtivo, preditorDe, useStore } from '../store'
-import { Btn, Card, Empty, PacienteNome, PrioBadge, Select, StatusBadge, fmtHora, fmtMin } from '../components/ui'
+import { Btn, Card, Empty, PacienteNome, PrioBadge, Select, StatusBadge, fmtHora, fmtMin, numPedido } from '../components/ui'
 import { Scanner } from '../components/Scanner'
 
 export function Solicitante() {
@@ -94,7 +94,7 @@ export function Solicitante() {
           disabled={!pac}
           onClick={() => {
             const t = solicitar({ pacienteId: pacId, destino, prioridade: prio, recursos: pac!.isolamento ? [...new Set([...recursos, 'isolamento' as Recurso])] : recursos, motivo, solicitante: `Enf. ${setorSolicitante}` })
-            setMsg(`Solicitação ${t.id} registrada às ${fmtHora(t.criadoEm)}. Os transportadores foram notificados.`)
+            setMsg(`${numPedido(t.id)} registrado às ${fmtHora(t.criadoEm)}. Os transportadores foram notificados.`)
             setPacId('')
           }}
         >
@@ -111,7 +111,7 @@ export function Solicitante() {
               <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="tabular text-xs text-ink-2">{t.id}</span>
+                    <span className="tabular text-xs text-ink-2">{numPedido(t.id)}</span>
                     <PrioBadge p={t.prioridade} />
                     <StatusBadge s={t.status} />
                   </div>

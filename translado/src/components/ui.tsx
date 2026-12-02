@@ -92,6 +92,7 @@ export function PacienteNome({ p, mostrarPront = true }: { p?: Paciente; mostrar
   )
 }
 
+export const numPedido = (id: string) => `Pedido nº ${parseInt(id.slice(1), 10)}`
 export const fmtMin = (m?: number) => (m === undefined || !isFinite(m) ? '—' : m < 1 ? '<1' : m < 100 ? m.toFixed(1).replace('.', ',') : Math.round(m).toString())
 export const fmtHora = (ts?: number) => (ts ? new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '—')
 export const fmtNum = (n: number, d = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d })

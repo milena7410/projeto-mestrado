@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
-import { AlertTriangle, BedDouble, Brain, CheckCircle2, Clock3, Lock, Sparkles, Wand2 } from 'lucide-react'
+import { AlertTriangle, BedDouble, CheckCircle2, Clock3, Lock } from 'lucide-react'
 import { ESPECIALIDADE_LABEL, MAQUEIROS, SETORES, nomeSetor, prioridadeInfo, setorById } from '../domain/hospital'
 import type { Leito, Paciente, Translado } from '../domain/types'
 import { recomendarLeitos } from '../ai/leitos'
 import { entradaDe } from '../ai/preditor'
 import { ehAtivo, preditorDe, useStore } from '../store'
-import { Btn, Card, Empty, Kpi, PacienteNome, PrioBadge, StatusBadge, fmtHora, fmtMin } from '../components/ui'
+import { Btn, Card, Empty, Kpi, PacienteNome, PrioBadge, StatusBadge, fmtHora, fmtMin, numPedido } from '../components/ui'
 import { useAgora } from './Maqueiro'
 
 type Alerta = { t: Translado; tipo: 'espera' | 'sem_chegada'; txt: string }
@@ -58,7 +58,7 @@ export function NIR() {
               {a.tipo === 'sem_chegada' ? <AlertTriangle className="mt-0.5 shrink-0 text-crit" size={18} /> : <Clock3 className="mt-0.5 shrink-0 text-[#9a6a00]" size={18} />}
               <div>
                 <div className="font-semibold">
-                  {a.tipo === 'sem_chegada' ? 'Possível paciente sem confirmação de chegada' : 'Espera acima da meta'} — {a.t.id}
+                  {a.tipo === 'sem_chegada' ? 'Possível paciente sem confirmação de chegada' : 'Espera acima da meta'} — {numPedido(a.t.id)}
                 </div>
                 <div className="text-ink-2">
                   <PacienteNome p={pac(a.t.pacienteId)} mostrarPront={false} /> · {nomeSetor(a.t.origem)} → {nomeSetor(a.t.destino)} · {a.txt}
@@ -95,7 +95,7 @@ export function NIR() {
                   const eta = t.iniciadoEm ? t.iniciadoEm + p.transito * 60000 : Math.max(agora, t.criadoEm + p.espera * 60000) + p.transito * 60000
                   return (
                     <tr key={t.id} className="border-b border-black/5">
-                      <td className="tabular py-2.5 pr-3 text-xs text-ink-2">{t.id}</td>
+                      <td className="tabular py-2.5 pr-3 text-xs text-ink-2">{numPedido(t.id)}</td>
                       <td className="pr-3">
                         <PacienteNome p={pac(t.pacienteId)} mostrarPront={false} />
                       </td>
@@ -123,32 +123,43 @@ export function NIR() {
       </Card>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_1.15fr]">
-        <Card
-          title="Apoio à decisão: alocação de leitos"
-          subtitle="Regras rígidas (status, sexo do quarto, isolamento, UTI) + pontuação multicritério explicável. A decisão é do NIR."
-          right={<Brain size={18} className="text-brand-700" />}
-        >
+        <Card title="Alocação de leitos" subtitle="Escolha um paciente e o sistema mostra os leitos livres que servem para ele, do mais indicado para o menos. Quem decide é o NIR.">
           {aguardandoLeito.length === 0 ? (
             <Empty>Nenhum paciente aguardando leito.</Empty>
           ) : (
             <div className="flex flex-col gap-2">
-              {aguardandoLeito.map((p) => (
-                <div key={p.id} className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm ${selPac === p.id ? 'border-brand-500 bg-brand-50' : 'border-black/10'}`}>
-                  <div>
-                    <PacienteNome p={p} />
-                    <div className="text-xs text-ink-2">
-                      Especialidade: {ESPECIALIDADE_LABEL[p.especialidade]}
-                      {p.isolamento && ' · requer isolamento'}
+              {aguardandoLeito.map((p) => {
+                const aberto = selPac === p.id
+                return (
+                  <div key={p.id} className={`rounded-lg border text-sm ${aberto ? 'border-brand-500' : 'border-black/10'}`}>
+                    <div className={`flex items-center justify-between gap-3 px-3 py-2.5 ${aberto ? 'bg-brand-50' : ''}`}>
+                      <div>
+                        <PacienteNome p={p} />
+                        <div className="text-xs text-ink-2">
+                          {ESPECIALIDADE_LABEL[p.especialidade]} · {p.sexo === 'F' ? 'feminino' : 'masculino'}
+                          {p.isolamento && ' · precisa de isolamento'}
+                        </div>
+                      </div>
+                      <Btn variant={aberto ? 'ghost' : 'primary'} className="shrink-0 text-xs" onClick={() => setSelPac(aberto ? undefined : p.id)}>
+                        {aberto ? 'Fechar' : 'Sugerir leito'}
+                      </Btn>
                     </div>
+                    {aberto && rec && (
+                      <Recomendacoes
+                        recs={rec.recomendacoes}
+                        desc={rec.descartes}
+                        total={leitos.length}
+                        onAlocar={(l) => {
+                          alocarLeito(rec.p.id, l.id)
+                          setSelPac(undefined)
+                        }}
+                      />
+                    )}
                   </div>
-                  <Btn variant="ghost" className="text-xs" onClick={() => setSelPac(p.id)}>
-                    <Wand2 size={14} /> Recomendar
-                  </Btn>
-                </div>
-              ))}
+                )
+              })}
             </div>
           )}
-          {rec && <Recomendacoes p={rec.p} recs={rec.recomendacoes} desc={rec.descartes} onAlocar={(l) => { alocarLeito(rec.p.id, l.id); setSelPac(undefined) }} />}
         </Card>
         <MapaLeitos leitos={leitos} pacientes={pacientes} onHigienizado={(id) => setStatusLeito(id, 'livre')} />
       </div>
@@ -156,32 +167,38 @@ export function NIR() {
   )
 }
 
-function Recomendacoes({ p, recs, desc, onAlocar }: { p: Paciente; recs: ReturnType<typeof recomendarLeitos>['recomendacoes']; desc: ReturnType<typeof recomendarLeitos>['descartes']; onAlocar: (l: Leito) => void }) {
+function Recomendacoes({ recs, desc, total, onAlocar }: { recs: ReturnType<typeof recomendarLeitos>['recomendacoes']; desc: ReturnType<typeof recomendarLeitos>['descartes']; total: number; onAlocar: (l: Leito) => void }) {
+  const naoServem = desc.sexo + desc.isolamento + desc.uti
+  const motivos = [
+    desc.sexo && `${desc.sexo} em quarto com paciente do outro sexo`,
+    desc.isolamento && `${desc.isolamento} sem isolamento`,
+    desc.uti && `${desc.uti} de outro tipo de unidade (UTI × enfermaria)`,
+  ].filter(Boolean)
   return (
-    <div className="mt-4 border-t border-black/10 pt-3">
-      <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
-        <Sparkles size={15} className="text-brand-700" /> Leitos recomendados para <PacienteNome p={p} mostrarPront={false} />
-      </div>
-      <p className="mb-2 text-xs text-ink-2">
-        Descartados por regra: {desc.status} indisponíveis · {desc.sexo} por sexo do quarto · {desc.isolamento} sem isolamento · {desc.uti} UTI/enfermaria incompatível
-      </p>
+    <div className="border-t border-black/10 px-3 pb-3 pt-2.5">
+      <ol className="mb-3 flex flex-col gap-1 text-xs text-ink-2">
+        <li>1. Dos {total} leitos do hospital, {total - desc.status} estão livres.</li>
+        <li>2. {naoServem === 0 ? 'Todos os livres servem para este paciente.' : `${naoServem} livres não servem: ${motivos.join('; ')}.`}</li>
+        <li>3. {recs.length === 0 ? 'Nenhum leito sobrou.' : `Sobraram ${recs.length}. Abaixo, os mais indicados primeiro:`}</li>
+      </ol>
       {recs.length === 0 ? (
-        <Empty>Nenhum leito viável. Escalonar para a gestão.</Empty>
+        <Empty>Nenhum leito disponível para este paciente agora. Avise a gestão.</Empty>
       ) : (
         <ol className="flex flex-col gap-2">
-          {recs.slice(0, 4).map((r, i) => (
-            <li key={r.leito.id} className="rounded-lg border border-black/10 p-2.5 text-sm">
+          {recs.slice(0, 3).map((r, i) => (
+            <li key={r.leito.id} className={`rounded-lg border p-2.5 ${i === 0 ? 'border-ok bg-ok/5' : 'border-black/10'}`}>
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-700 text-xs font-semibold text-white">{i + 1}</span>
-                <b>
-                  Leito {r.leito.numero} · {setorById[r.leito.setorId].nome}
-                </b>
-                <span className="ml-auto tabular text-xs text-ink-2">score {r.score}</span>
-                <Btn className="px-2.5 py-1 text-xs" onClick={() => onAlocar(r.leito)}>
-                  Alocar
+                <div className="min-w-0 flex-1">
+                  <div className="font-semibold">
+                    Leito {r.leito.numero} <span className="font-normal text-ink-2">· {setorById[r.leito.setorId].nome}</span>
+                  </div>
+                  {i === 0 && <div className="text-[11px] font-semibold text-ok-text">Mais indicado</div>}
+                </div>
+                <Btn variant={i === 0 ? 'ok' : 'ghost'} className="shrink-0 px-3 py-1.5 text-xs" onClick={() => onAlocar(r.leito)}>
+                  Alocar aqui
                 </Btn>
               </div>
-              <ul className="mt-1.5 list-disc pl-9 text-xs text-ink-2">
+              <ul className="mt-1.5 list-disc pl-5 text-xs text-ink-2">
                 {r.razoes.map((x) => (
                   <li key={x}>{x}</li>
                 ))}

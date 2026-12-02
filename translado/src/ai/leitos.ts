@@ -57,26 +57,26 @@ export function recomendarLeitos(pac: Paciente, leitos: Leito[], pacientes: Paci
     let score = 0
     if (l.setorId === alvo) {
       score += pesos.especialidade
-      razoes.push(`Unidade compatível com a especialidade (${setorById[l.setorId].nome})`)
-    } else razoes.push(`Fora da unidade de referência — leito ${setorById[l.setorId].nome}`)
+      razoes.push('Unidade certa para a especialidade do paciente')
+    } else razoes.push('Unidade diferente da indicada para a especialidade')
     const dist = Math.abs(setorById[l.setorId].andar - origem.andar) + (setorById[l.setorId].bloco !== origem.bloco ? 1 : 0)
     const prox = Math.max(0, 1 - dist / 6)
     score += pesos.proximidade * prox
-    if (dist <= 2) razoes.push('Deslocamento curto a partir da origem')
+    if (dist <= 2) razoes.push('Perto de onde o paciente está')
     if (companheiros.length === 0 && l.capacidadeQuarto > 1) {
       score += pesos.ocupacaoQuarto * 0.5
-      razoes.push(`Quarto vazio — define o sexo do quarto (${pac.sexo === 'F' ? 'feminino' : 'masculino'})`)
+      razoes.push('Quarto vazio')
     } else if (companheiros.length > 0) {
       score += pesos.ocupacaoQuarto
-      razoes.push('Completa quarto já ocupado por paciente do mesmo sexo (preserva vagas)')
+      razoes.push('Divide quarto com paciente do mesmo sexo (deixa quartos vazios livres)')
     } else {
       score += pesos.ocupacaoQuarto * 0.75
     }
     if (l.isolamento && !pac.isolamento) {
       score -= pesos.isolamentoOcioso
-      razoes.push('Penalidade: usa leito de isolamento sem necessidade')
+      razoes.push('Ponto contra: ocupa leito de isolamento sem necessidade')
     }
-    if (pac.isolamento && l.isolamento) razoes.push('Leito de isolamento atende à precaução exigida')
+    if (pac.isolamento && l.isolamento) razoes.push('Tem o isolamento que o paciente precisa')
     recs.push({ leito: l, score: Math.round(score * 10) / 10, razoes })
   }
   recs.sort((a, b) => b.score - a.score)

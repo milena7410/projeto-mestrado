@@ -3,7 +3,7 @@ import { ScanLine } from 'lucide-react'
 import { SETORES, nomeSetor } from '../domain/hospital'
 import type { Translado } from '../domain/types'
 import { useStore } from '../store'
-import { Btn, Card, Empty, PacienteNome, PrioBadge, Select, StatusBadge, fmtHora, fmtMin } from '../components/ui'
+import { Btn, Card, Empty, PacienteNome, PrioBadge, Select, StatusBadge, fmtHora, fmtMin, numPedido } from '../components/ui'
 import { Scanner } from '../components/Scanner'
 import { useAgora } from './Maqueiro'
 
@@ -74,7 +74,7 @@ export function Destino() {
           onLeitura={(c, via) => {
             const r = concluir(scan.id, c, `Equipe ${nomeSetor(setorDestino)}`, via)
             setScan(undefined)
-            setFb(r.ok ? { ok: true, txt: `Recebimento confirmado. Translado ${scan.id} concluído.` } : { ok: false, txt: r.erro })
+            setFb(r.ok ? { ok: true, txt: `Recebimento confirmado. ${numPedido(scan.id)} concluído.` } : { ok: false, txt: r.erro })
           }}
         />
       )}

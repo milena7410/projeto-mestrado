@@ -22,7 +22,7 @@ const ABAS: { id: Aba; label: string; desc: string; icon: ComponentType<LucidePr
   { id: 'destino', label: 'Setor de destino', desc: 'Recebimento do paciente', icon: MapPinned, grupo: 'perfil' },
   { id: 'nir', label: 'NIR', desc: 'Regulação em tempo real', icon: Activity, grupo: 'perfil' },
   { id: 'gestao', label: 'Gestão', desc: 'Dashboard e indicadores', icon: BarChart3, grupo: 'perfil' },
-  { id: 'sus', label: 'Avaliação SUS', desc: 'Questionário de usabilidade', icon: ClipboardList, grupo: 'apoio' },
+  { id: 'sus', label: 'Questionário', desc: 'Avaliação de usabilidade', icon: ClipboardList, grupo: 'apoio' },
 ]
 
 export default function App() {
