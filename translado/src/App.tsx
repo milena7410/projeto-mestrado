@@ -8,7 +8,7 @@ import { PacienteNome, StatusBadge, PrioBadge } from './components/ui'
 import { nomeSetor } from './domain/hospital'
 import { ehAtivo } from './store'
 import { preditorDe, useStore } from './store'
-import logo from './assets/logo-hospital.png'
+import { LOGO as logo, SIGLA_HOSPITAL } from './marca'
 import { Solicitante } from './views/Solicitante'
 import { Maqueiro } from './views/Maqueiro'
 import { Destino } from './views/Destino'
@@ -69,7 +69,7 @@ function Shell() {
           <img src={logo} alt="" className="h-10 w-10" />
           <div>
             <div className="text-[15px] font-bold leading-tight">Translado Hospitalar</div>
-            <div className="text-[11px] text-white/70">HCAA · Campo Grande/MS</div>
+            <div className="text-[11px] text-white/70">{SIGLA_HOSPITAL}</div>
           </div>
         </div>
         {(['perfil', 'apoio'] as const).filter((g) => permitidas.some((a) => a.grupo === g)).map((g) => (
@@ -96,7 +96,7 @@ function Shell() {
           <div className="flex items-center gap-2 bg-navy px-4 py-2 text-white lg:hidden">
             <img src={logo} alt="" className="h-7 w-7" />
             <span className="text-sm font-bold">Translado Hospitalar</span>
-            <span className="text-[11px] text-white/60">· HCAA</span>
+            <span className="text-[11px] text-white/60">· {SIGLA_HOSPITAL}</span>
           </div>
           <div className="flex items-center gap-3 px-4 py-3 sm:px-6">
             <div className="min-w-0">

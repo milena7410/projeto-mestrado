@@ -21,5 +21,5 @@ export const USUARIOS: Usuario[] = [
   { login: 'nir', senha: 'nir', nome: 'Regulação (NIR)', funcao: 'Núcleo Interno de Regulação', abas: ['nir', 'gestao', 'sus'] },
 ]
 
-export const autenticar = (login: string, senha: string) => USUARIOS.find((u) => u.login === login.trim().toLowerCase() && u.senha === senha) ?? null
+export const autenticar = (login: string, senha: string) => USUARIOS.find((u) => u.login === login.trim().toLowerCase() && u.senha === senha.trim().toLowerCase()) ?? null
 export const usuarioPorLogin = (login?: string) => USUARIOS.find((u) => u.login === login) ?? null
