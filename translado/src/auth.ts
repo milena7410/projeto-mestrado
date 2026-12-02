@@ -15,10 +15,10 @@ export interface Usuario {
 }
 
 export const USUARIOS: Usuario[] = [
-  { login: 'admin', senha: 'admin', nome: 'Administrador', funcao: 'Administrador do sistema', abas: ['nir', 'gestao', 'solicitante', 'maqueiro', 'destino', 'pulseiras', 'sus', 'sobre'] },
+  { login: 'admin', senha: 'admin', nome: 'Administrador', funcao: 'Administrador do sistema', abas: ['nir', 'gestao', 'solicitante', 'maqueiro', 'destino', 'sus'] },
   { login: 'enfermeiro', senha: 'enfermeiro', nome: 'Enfermeiro(a) — Internação Clínica', funcao: 'Enfermagem', abas: ['solicitante', 'destino', 'sus'], setor: 'ICL' },
   { login: 'maqueiro', senha: 'maqueiro', nome: 'Transportador 01', funcao: 'Transportador (maqueiro)', abas: ['maqueiro', 'sus'], maqueiroId: 'M01' },
-  { login: 'nir', senha: 'nir', nome: 'Regulação (NIR)', funcao: 'Núcleo Interno de Regulação', abas: ['nir', 'gestao', 'pulseiras', 'sus'] },
+  { login: 'nir', senha: 'nir', nome: 'Regulação (NIR)', funcao: 'Núcleo Interno de Regulação', abas: ['nir', 'gestao', 'sus'] },
 ]
 
 export const autenticar = (login: string, senha: string) => USUARIOS.find((u) => u.login === login.trim().toLowerCase() && u.senha === senha) ?? null

@@ -47,14 +47,14 @@ export function Maqueiro() {
           <span className="flex flex-wrap items-center gap-x-1">
             <MapPin size={14} className="text-ink-2" />
             <b>{o.nome}</b>
-            <span className="text-xs text-ink-2">{p?.leitoId && p.setorAtual === t.origem ? `leito ${p.leitoId.split('-')[1]} · ` : ''}{andarLabel(o.andar)} · bl. {o.bloco}</span>
+            <span className="text-xs text-ink-2">{p?.leitoId && p.setorAtual === t.origem ? `leito ${p.leitoId.split('-')[1]} · ` : ''}{andarLabel(o.andar)} · Bloco {o.bloco}</span>
           </span>
         </div>
         <div className="flex items-center gap-2 text-sm">
           <ArrowRight size={14} className="text-ink-2" />
           <b>{d.nome}</b>
           <span className="text-xs text-ink-2">
-            {andarLabel(d.andar)} · bl. {d.bloco}
+            {andarLabel(d.andar)} · Bloco {d.bloco}
           </span>
         </div>
         <div className="mt-1.5 flex flex-wrap gap-1">

@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { AlertTriangle, CircleAlert, Clock3, CheckCircle2 } from 'lucide-react'
 import { prioridadeInfo } from '../domain/hospital'
 import type { Paciente, Prioridade, StatusTranslado } from '../domain/types'
-import { useStore } from '../store'
 
 export function Card({ title, subtitle, children, right, className = '' }: { title?: ReactNode; subtitle?: ReactNode; children: ReactNode; right?: ReactNode; className?: string }) {
   return (
@@ -81,22 +80,13 @@ export function Kpi({ label, value, unit, hint, tone }: { label: string; value: 
   )
 }
 
-export function iniciais(nome: string) {
-  return nome
-    .split(' ')
-    .map((x) => x[0])
-    .join('.') + '.'
-}
-
 export function PacienteNome({ p, mostrarPront = true }: { p?: Paciente; mostrarPront?: boolean }) {
-  const pseudo = useStore((s) => s.pseudonimizar)
   if (!p) return <span className="text-ink-2">—</span>
   return (
     <span>
-      <span className="font-medium">{pseudo ? iniciais(p.nome) : p.nome}</span>
-      {mostrarPront && <span className="ml-1.5 text-xs text-ink-2 tabular">pront. {pseudo ? `•••${p.prontuario.slice(-3)}` : p.prontuario}</span>}
+      <span className="font-medium">{p.nome}</span>
       <span className="ml-1.5 text-xs text-ink-2">
-        {p.sexo} · {p.idade}a
+        {p.idade} anos{mostrarPront && <> · Prontuário {p.prontuario}</>}
       </span>
     </span>
   )

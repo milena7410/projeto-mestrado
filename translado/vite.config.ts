@@ -18,8 +18,8 @@ export default defineConfig({
             registerType: 'autoUpdate',
             includeAssets: ['favicon.svg'],
             manifest: {
-              name: 'TransLado HCAA — Rastreabilidade de Translados',
-              short_name: 'TransLado',
+              name: 'Translado Hospitalar',
+              short_name: 'Translado',
               description: 'Rastreabilidade e gestão preditiva do translado interno de pacientes',
               theme_color: '#0f4a96',
               background_color: '#f6f7f9',

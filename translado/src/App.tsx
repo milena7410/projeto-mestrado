@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentType } from 'react'
-import { Activity, BarChart3, ClipboardList, Info, LogOut, MapPinned, QrCode, ScanLine, Stethoscope, Truck, X, type LucideProps } from 'lucide-react'
+import { Activity, BarChart3, ClipboardList, LogOut, MapPinned, ScanLine, Stethoscope, Truck, X, type LucideProps } from 'lucide-react'
 import type { Perfil } from './domain/types'
 import { usuarioPorLogin, type Aba } from './auth'
 import { Login } from './views/Login'
@@ -14,7 +14,7 @@ import { Maqueiro } from './views/Maqueiro'
 import { Destino } from './views/Destino'
 import { NIR } from './views/NIR'
 import { Gestao } from './views/Gestao'
-import { Pulseiras, SUS, Sobre } from './views/Extras'
+import { SUS } from './views/Extras'
 
 const ABAS: { id: Aba; label: string; desc: string; icon: ComponentType<LucideProps>; grupo: 'perfil' | 'apoio' }[] = [
   { id: 'solicitante', label: 'Solicitante', desc: 'Médico / enfermagem', icon: Stethoscope, grupo: 'perfil' },
@@ -22,9 +22,7 @@ const ABAS: { id: Aba; label: string; desc: string; icon: ComponentType<LucidePr
   { id: 'destino', label: 'Setor de destino', desc: 'Recebimento do paciente', icon: MapPinned, grupo: 'perfil' },
   { id: 'nir', label: 'NIR', desc: 'Regulação em tempo real', icon: Activity, grupo: 'perfil' },
   { id: 'gestao', label: 'Gestão', desc: 'Dashboard e indicadores', icon: BarChart3, grupo: 'perfil' },
-  { id: 'pulseiras', label: 'Pulseiras de teste', desc: 'Códigos para demonstração', icon: QrCode, grupo: 'apoio' },
   { id: 'sus', label: 'Avaliação SUS', desc: 'Questionário de usabilidade', icon: ClipboardList, grupo: 'apoio' },
-  { id: 'sobre', label: 'Sobre a pesquisa', desc: 'Objetivos × artefato', icon: Info, grupo: 'apoio' },
 ]
 
 export default function App() {
@@ -70,17 +68,16 @@ function Shell() {
         <div className="flex items-center gap-2.5 px-5 py-5">
           <img src={logo} alt="" className="h-9 w-9" />
           <div>
-            <div className="text-[15px] font-semibold leading-tight">TransLado</div>
+            <div className="text-[15px] font-semibold leading-tight">Translado Hospitalar</div>
             <div className="text-[11px] text-ink-2">Translado interno de pacientes</div>
           </div>
         </div>
-        <div className="mx-5 mb-4 flex items-center gap-2 rounded-lg bg-plane px-3 py-2">
+        <div className="mx-5 mb-4 flex items-center gap-2 empty:hidden">
           <img src="/logo-hospital.png" alt="" className="h-8 w-auto" onError={(e) => (e.currentTarget.style.display = 'none')} />
-          <span className="text-[11px] leading-tight text-ink-2">Estudo de caso: Hospital de Câncer Alfredo Abrão — Campo Grande/MS</span>
         </div>
         {(['perfil', 'apoio'] as const).filter((g) => permitidas.some((a) => a.grupo === g)).map((g) => (
           <nav key={g} className="px-3 pb-3">
-            <div className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-ink-2">{g === 'perfil' ? 'Perfis de usuário' : 'Apoio à pesquisa'}</div>
+            <div className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-ink-2">{g === 'perfil' ? 'Perfis de usuário' : 'Avaliação'}</div>
             {permitidas.filter((a) => a.grupo === g).map((a) => (
               <button key={a.id} onClick={() => ir(a.id)} className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm ${aba === a.id ? 'bg-brand-50 font-semibold text-brand-900' : 'text-ink hover:bg-black/[0.03]'}`}>
                 <a.icon size={17} className={aba === a.id ? 'text-brand-700' : 'text-ink-2'} />
@@ -93,9 +90,7 @@ function Shell() {
           </nav>
         ))}
         <div className="mt-auto border-t border-black/10 p-4 text-[11px] leading-snug text-ink-2">
-          Protótipo de pesquisa · MPCA/FACOM/UFMS
-          <br />
-          Dados <b>sintéticos</b> — sem dados reais de pacientes
+          Dados fictícios de demonstração
         </div>
       </aside>
 
@@ -107,8 +102,7 @@ function Shell() {
               <h1 className="truncate text-lg font-semibold leading-tight">{atual.label}</h1>
               <p className="truncate text-xs text-ink-2">{atual.desc}</p>
             </div>
-            <span className="ml-auto hidden rounded-full bg-warn/20 px-2.5 py-1 text-[11px] font-semibold text-[#6b4a00] xl:inline">Ambiente de demonstração · dados sintéticos</span>
-            <button onClick={() => setScan(true)} className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white hover:bg-brand-900 xl:ml-2">
+            <button onClick={() => setScan(true)} className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white hover:bg-brand-900">
               <ScanLine size={16} /> <span className="hidden sm:inline">Escanear pulseira</span>
             </button>
             <div className="hidden text-right text-xs leading-tight md:block">
@@ -141,9 +135,7 @@ function Shell() {
               {aba === 'destino' && <Destino />}
               {aba === 'nir' && <NIR />}
               {aba === 'gestao' && <Gestao />}
-              {aba === 'pulseiras' && <Pulseiras />}
               {aba === 'sus' && <SUS />}
-              {aba === 'sobre' && <Sobre />}
             </>
           )}
         </main>

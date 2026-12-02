@@ -36,7 +36,7 @@ export function Solicitante() {
                 <option value="">Selecione…</option>
                 {doSetor.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.leitoId ? `Leito ${p.leitoId.split('-')[1]} — ` : ''}pront. {p.prontuario}
+                    {p.leitoId ? `Leito ${p.leitoId.split('-')[1]} — ` : ''}{p.nome}
                   </option>
                 ))}
               </select>
