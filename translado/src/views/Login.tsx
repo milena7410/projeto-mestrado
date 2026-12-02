@@ -3,7 +3,7 @@ import { LogIn } from 'lucide-react'
 import { autenticar } from '../auth'
 import { useStore } from '../store'
 import { Btn } from '../components/ui'
-import logo from '../logo.svg'
+import logo from '../assets/logo-hospital.png'
 
 export function Login() {
   const entrar = useStore((s) => s.entrar)
@@ -22,17 +22,9 @@ export function Login() {
         }}
       >
         <div className="mb-2 flex flex-col items-center text-center">
-          <img
-            src="/logo-hospital.png"
-            alt=""
-            className="h-16 w-auto max-w-[220px] object-contain"
-            onError={(e) => {
-              e.currentTarget.onerror = null
-              e.currentTarget.src = logo
-              e.currentTarget.className = 'h-12 w-12'
-            }}
-          />
+          <img src={logo} alt="Hospital de Câncer Alfredo Abrão" className="h-20 w-20" />
           <h1 className="mt-3 text-xl font-semibold">Translado Hospitalar</h1>
+          <p className="text-sm text-ink-2">Hospital de Câncer Alfredo Abrão</p>
         </div>
         <label className="flex flex-col gap-1 text-xs font-medium text-ink-2">
           Usuário

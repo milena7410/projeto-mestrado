@@ -16,7 +16,7 @@ export default defineConfig({
       : [
           VitePWA({
             registerType: 'autoUpdate',
-            includeAssets: ['favicon.svg'],
+            includeAssets: ['icon-192.png', 'icon-512.png'],
             manifest: {
               name: 'Translado Hospitalar',
               short_name: 'Translado',
@@ -25,7 +25,10 @@ export default defineConfig({
               background_color: '#f6f7f9',
               display: 'standalone',
               lang: 'pt-BR',
-              icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
+              icons: [
+                { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+                { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+              ],
             },
           }),
         ]),

@@ -8,7 +8,7 @@ import { PacienteNome, StatusBadge, PrioBadge } from './components/ui'
 import { nomeSetor } from './domain/hospital'
 import { ehAtivo } from './store'
 import { preditorDe, useStore } from './store'
-import logo from './logo.svg'
+import logo from './assets/logo-hospital.png'
 import { Solicitante } from './views/Solicitante'
 import { Maqueiro } from './views/Maqueiro'
 import { Destino } from './views/Destino'
@@ -71,9 +71,6 @@ function Shell() {
             <div className="text-[15px] font-semibold leading-tight">Translado Hospitalar</div>
             <div className="text-[11px] text-ink-2">Translado interno de pacientes</div>
           </div>
-        </div>
-        <div className="mx-5 mb-4 flex items-center gap-2 empty:hidden">
-          <img src="/logo-hospital.png" alt="" className="h-8 w-auto" onError={(e) => (e.currentTarget.style.display = 'none')} />
         </div>
         {(['perfil', 'apoio'] as const).filter((g) => permitidas.some((a) => a.grupo === g)).map((g) => (
           <nav key={g} className="px-3 pb-3">
