@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "build:single": "BUILD_SINGLE=1 vite build",
-    "dataset": "tsx scripts/export-dataset.ts ../ml/data/translados_sinteticos.csv"
+    "dataset": "tsx scripts/export-dataset.ts ../ml/data/translados_sinteticos.csv",
+    "test": "vitest run"
   },
   "dependencies": {
     "@zxing/browser": "^0.2.1",
@@ -33,6 +34,7 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
-    "vite-plugin-singlefile": "^2.3.4"
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^3.2.7"
   }
 }
