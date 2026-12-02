@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-single/
+*.tsbuildinfo
+_to_delete/
+.DS_Store
+ml/resultados.json
+backend/*.db
+__pycache__/
