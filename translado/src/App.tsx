@@ -64,42 +64,46 @@ function Shell() {
 
   return (
     <div className="flex min-h-full flex-col lg:flex-row">
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-black/10 bg-white lg:flex print:hidden">
+      <aside className="hidden w-64 shrink-0 flex-col bg-navy text-white lg:flex print:hidden">
         <div className="flex items-center gap-2.5 px-5 py-5">
-          <img src={logo} alt="" className="h-9 w-9" />
+          <img src={logo} alt="" className="h-10 w-10" />
           <div>
-            <div className="text-[15px] font-semibold leading-tight">Translado Hospitalar</div>
-            <div className="text-[11px] text-ink-2">Translado interno de pacientes</div>
+            <div className="text-[15px] font-bold leading-tight">Translado Hospitalar</div>
+            <div className="text-[11px] text-white/70">HCAA · Campo Grande/MS</div>
           </div>
         </div>
         {(['perfil', 'apoio'] as const).filter((g) => permitidas.some((a) => a.grupo === g)).map((g) => (
           <nav key={g} className="px-3 pb-3">
-            <div className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-ink-2">{g === 'perfil' ? 'Perfis de usuário' : 'Avaliação'}</div>
+            <div className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/50">{g === 'perfil' ? 'Perfis de usuário' : 'Avaliação'}</div>
             {permitidas.filter((a) => a.grupo === g).map((a) => (
-              <button key={a.id} onClick={() => ir(a.id)} className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm ${aba === a.id ? 'bg-brand-50 font-semibold text-brand-900' : 'text-ink hover:bg-black/[0.03]'}`}>
-                <a.icon size={17} className={aba === a.id ? 'text-brand-700' : 'text-ink-2'} />
+              <button key={a.id} onClick={() => ir(a.id)} className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm ${aba === a.id ? 'bg-white/10 font-semibold text-white shadow-[inset_3px_0_0_var(--color-gold)]' : 'text-white/85 hover:bg-white/5'}`}>
+                <a.icon size={17} className={aba === a.id ? 'text-gold' : 'text-white/60'} />
                 <span>
                   {a.label}
-                  <span className="block text-[11px] font-normal text-ink-2">{a.desc}</span>
+                  <span className="block text-[11px] font-normal text-white/55">{a.desc}</span>
                 </span>
               </button>
             ))}
           </nav>
         ))}
-        <div className="mt-auto border-t border-black/10 p-4 text-[11px] leading-snug text-ink-2">
+        <div className="mt-auto border-t border-white/10 p-4 text-[11px] leading-snug text-white/50">
           Dados fictícios de demonstração
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-black/10 bg-white/90 backdrop-blur print:hidden">
+        <header className="sticky top-0 z-30 border-b border-black/10 bg-white/95 backdrop-blur print:hidden">
+          <div className="flex items-center gap-2 bg-navy px-4 py-2 text-white lg:hidden">
+            <img src={logo} alt="" className="h-7 w-7" />
+            <span className="text-sm font-bold">Translado Hospitalar</span>
+            <span className="text-[11px] text-white/60">· HCAA</span>
+          </div>
           <div className="flex items-center gap-3 px-4 py-3 sm:px-6">
-            <img src={logo} alt="" className="h-8 w-8 lg:hidden" />
             <div className="min-w-0">
               <h1 className="truncate text-lg font-semibold leading-tight">{atual.label}</h1>
               <p className="truncate text-xs text-ink-2">{atual.desc}</p>
             </div>
-            <button onClick={() => setScan(true)} className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white hover:bg-brand-900">
+            <button onClick={() => setScan(true)} className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-gold px-3 py-2 text-sm font-semibold text-navy hover:brightness-105">
               <ScanLine size={16} /> <span className="hidden sm:inline">Escanear pulseira</span>
             </button>
             <div className="hidden text-right text-xs leading-tight md:block">

@@ -11,7 +11,7 @@ export function Login() {
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState<string>()
   return (
-    <div className="flex min-h-full items-center justify-center bg-plane p-4">
+    <div className="flex min-h-full items-center justify-center bg-navy p-4">
       <form
         className="card flex w-full max-w-sm flex-col gap-3 p-6"
         onSubmit={(e) => {

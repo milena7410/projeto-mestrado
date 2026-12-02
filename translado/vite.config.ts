@@ -21,7 +21,7 @@ export default defineConfig({
               name: 'Translado Hospitalar',
               short_name: 'Translado',
               description: 'Rastreabilidade e gestão preditiva do translado interno de pacientes',
-              theme_color: '#0f4a96',
+              theme_color: '#052c52',
               background_color: '#f6f7f9',
               display: 'standalone',
               lang: 'pt-BR',
